@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistem Estimator Harga Rumah</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f4f7f6; padding: 20px; }
+        .container { max-width: 650px; background: white; margin: auto; padding: 25px; border-radius: 8px; box-shadow: 0px 0px 10px rgba(0,0,0,0.1); }
+        h2 { text-align: center; color: #2c3e50; }
+        .form-group { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
+        label { font-weight: bold; display: block; margin-bottom: 5px; font-size: 14px; }
+        input[type="number"], select { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { background-color: #2980b9; color: white; padding: 12px; border: none; border-radius: 4px; cursor: pointer; width: 100%; font-size: 16px; font-weight: bold; }
+        button:hover { background-color: #2471a3; }
+        .hasil-box { margin-top: 20px; padding: 15px; background-color: #d4edda; color: #155724; border-radius: 5px; border-left: 5px solid #28a745; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Sistem Pengukur Harga Rumah </h2>
+    <p style="text-align: center; color: #666;">Masukkan 10 faktor spesifikasi rumah untuk prediksi akurat.</p>
+    <hr><br>
+
+    <form action="/predict" method="POST">
+        <div class="form-group">
+            
+            <div>
+                <label>Luas Rumah (m²):</label>
+                <input type="number" name="luas_rumah" placeholder="Contoh: 90" required min="1">
+            </div>
+
+            <div>
+                <label>Jarak ke Pusat Kota (KM):</label>
+                <input type="number" step="0.1" name="jarak_cbd" placeholder="Contoh: 7.5" required>
+            </div>
+
+            <div>
+                <label>Usia Bangunan (Tahun):</label>
+                <input type="number" name="usia_bangunan" placeholder="0 jika baru gres" required min="0">
+            </div>
+
+            <div>
+                <label>Permintaan Pasar (Skor 10-100):</label>
+                <input type="number" name="permintaan_pasar" placeholder="Tingkat peminat di area" required min="10" max="100">
+            </div>
+
+            <div>
+                <label>Jarak ke Pintu Tol (KM):</label>
+                <input type="number" step="0.1" name="jarak_tol" placeholder="Contoh: 2.3" required>
+            </div>
+
+            <div>
+                <label>Suku Bunga KPR (%):</label>
+                <input type="number" step="0.1" name="suku_bunga" placeholder="Contoh: 6.5" required>
+            </div>
+
+            <div>
+                <label>Status Legalitas:</label>
+                <select name="sertifikat_shm">
+                    <option value="1">SHM (Sertifikat Hak Milik)</option>
+                    <option value="0">HGB / Girik / Non-SHM</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Keamanan Lingkungan:</label>
+                <select name="skor_keamanan">
+                    <option value="3">Sangat Aman (One Gate)</option>
+                    <option value="2">Aman Standar</option>
+                    <option value="1">Kurang Aman</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Tren Gaya Bangunan:</label>
+                <select name="tren_minimalis">
+                    <option value="1">Minimalis Modern</option>
+                    <option value="0">Klasik / Konvensional</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Potensi Wilayah:</label>
+                <select name="potensi_lrt">
+                    <option value="1">Ada Rencana Tol/LRT Baru</option>
+                    <option value="0">Belum Ada Proyek Besar</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button type="submit">Mulai Hitung Prediksi AI 🚀</button>
+    </form>
+
+    {% if hasil_prediksi %}
+    <div class="hasil-box">
+        <h3>📋 Hasil Analisis Pasar Real-Time:</h3>
+        <p>Berdasarkan 10 faktor yang kamu masukkan, AI memprediksi harga rumah tersebut bernilai sekitar:</p>
+        <h2 style="margin: 0; font-size: 28px;">Rp {{ hasil_prediksi }} Juta</h2>
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
